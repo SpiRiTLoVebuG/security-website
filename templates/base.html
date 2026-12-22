@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Security Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="{{ url_for('index') }}">Security&nbsp;Hub</a>
+    <div class="links">
+      <a href="{{ url_for('forum') }}">Форум</a>
+      {% if current_user %}
+        <span class="muted">{{ current_user.username }}</span>
+        <a href="{{ url_for('new_post') }}">+ Пост</a>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Войти</a>
+        <a class="btn" href="{{ url_for('register') }}">Присоединиться</a>
+      {% endif %}
+    </div>
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Security Hub — сообщество тех, кто ломает по разрешению</footer>
+</body>
+</html>

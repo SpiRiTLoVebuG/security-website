@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Форум</h2>
+{% for post in posts %}
+<div class="post">
+  <h3>{{ post.title }}</h3>
+  <p class="muted">{{ post.author.username }} · {{ post.created.strftime('%d.%m.%Y %H:%M') }}</p>
+  <p>{{ post.body }}</p>
+</div>
+{% else %}
+<p>Постов пока нет — стань первым: нажми «+ Пост».</p>
+{% endfor %}
+{% endblock %}
